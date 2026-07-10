@@ -10,11 +10,17 @@
 - **Press** — articles with a WYSIWYG editor, media uploads, comments, HTML sanitization (HTMLPurifier)
 - **Admin panel** — management of users, clubs, budgets, transfer windows, seasons, and a disputed-match moderation queue
 
-## Stack and Constraints
+## Stack
 
-- PHP (procedural, no framework), MySQL, vanilla JS
-- **The entire codebase is PHP 5.3.29 compatible** — a hard constraint of the production server (hence `mysql_*` alongside PDO and no short array syntax)
-- "Page = route + controller + view" architecture — a legacy style, maintained deliberately
+- **PHP 5.3** — procedural, no framework; the entire codebase is kept PHP 5.3.29 compatible (a hard constraint of the production server), "page = route + controller + view" architecture
+- **MySQL** — mixed database access: PDO (prepared statements) in newer code alongside legacy `mysql_*` in the core business logic; schema changes shipped as SQL migrations
+- **JavaScript (vanilla)** — no frontend frameworks; includes a custom Sofifa→PES stats conversion engine (`converter-core.js`)
+- **HTML/CSS** — custom "PM5 Dark" design system: glassmorphism, gradients, Outfit + JetBrains Mono typography
+- **TinyMCE 6** — WYSIWYG editor for the press module
+- **HTMLPurifier** (vendored) — sanitization of user-generated HTML
+- **simple_html_dom** — server-side HTML parsing for Sofifa player imports (via cURL proxy)
+- **Cron jobs** (PHP CLI) — auction closing, loan finalization, round deadlines, bonus payouts, with run monitoring in the database
+- **GitHub Actions** — push-to-deploy onto shared hosting over SSH
 
 ## Author
 
