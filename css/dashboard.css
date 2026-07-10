@@ -1,0 +1,18 @@
+.back-home {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.back-home button {
+    padding: 6px 12px;
+    background-color: #f2f2f2;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.back-home button:hover {
+    background-color: #e0e0e0;
+}

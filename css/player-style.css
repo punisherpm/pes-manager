@@ -1,0 +1,145 @@
+
+/* Основная стилизация */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fafafa;
+    padding: 20px;
+    margin: 0;
+}
+
+h2, h3 {
+    color: #222;
+}
+
+.player-header {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.photo-wrapper {
+    flex: 0 0 160px;
+    text-align: center;
+}
+
+.player-photo {
+    width: 140px;
+    height: 140px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 2px solid #ddd;
+}
+
+.player-info {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.player-info h2 {
+    font-size: 22px;
+    margin: 10px 0;
+}
+
+.player-info p {
+    margin: 4px 0;
+    font-size: 14px;
+}
+
+.player-columns {
+    display: flex;
+    justify-content: space-between;
+    flex: 1;
+    gap: 30px;
+}
+
+.player-abilities-box,
+.player-stats-box {
+    flex: 1;
+    padding: 10px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.player-abilities-box strong,
+.player-stats-box strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 15px;
+}
+
+.abilities-inline-list {
+    padding-left: 0;
+    list-style: none;
+    font-size: 14px;
+}
+
+.abilities-inline-list li {
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+}
+
+.star {
+    color: goldenrod;
+    margin-right: 6px;
+    font-size: 16px;
+}
+
+.skills-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.skills-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.skills-list li {
+    display: inline-block;
+    width: 48%;
+    margin: 2px 1%;
+    padding: 4px 6px;
+    background: #f9f9f9;
+    border-radius: 4px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.skill-label {
+    margin-right: 6px;
+}
+
+.skill-value {
+    font-weight: bold;
+}
+
+.skill-green {
+    color: green;
+}
+
+.skill-yellow {
+    color: goldenrod;
+}
+
+.skill-orange {
+    color: darkorange;
+}
+
+.skill-red {
+    color: red;
+}
+.back-button {
+    text-align: center;
+    margin: 40px 0;
+}
+.back-button {
+    text-align: left;
+    margin-top: 40px;   /* Верхний отступ от скиллов */
+    margin-bottom: 40px; /* Нижний отступ до низа страницы */
+}
+

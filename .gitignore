@@ -1,0 +1,6 @@
+# Временные дампы SoFIFA (кэш импорт-прокси) и прочий скрап
+tmp_sofifa.json
+tmp_*.json
+.gitmsg.tmp
+includes/lib/htmlpurifier_cache/
+uploads/press/

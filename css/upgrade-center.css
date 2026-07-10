@@ -1,0 +1,124 @@
+/* ===== PM5 — Центр прокачек ===== */
+:root{ --lime:#b5ff3b; --lime-d:#78c81f; --bg:#05060a; --pan:#0c111b; --pan2:#070a11;
+       --txt:#eaf1ff; --mut:#8b93a7; --line:rgba(255,255,255,.07); }
+
+.upg-wrap{ max-width:1180px; margin:0 auto; padding:26px 20px 80px; color:var(--txt);
+  font-family:'Outfit',system-ui,sans-serif; }
+
+.upg-h{ display:flex; align-items:flex-end; justify-content:space-between; gap:18px; flex-wrap:wrap; margin-bottom:20px; }
+.upg-title{ font-size:26px; font-weight:800; letter-spacing:-.01em; }
+.upg-title .ic{ color:var(--lime); margin-right:10px; }
+.upg-sub{ color:var(--mut); font-size:13.5px; margin-top:4px; }
+
+/* статус окна */
+.upg-window{ display:flex; align-items:center; gap:12px; padding:13px 16px; border-radius:13px;
+  border:1px solid var(--line); background:rgba(255,255,255,.03); font-size:13.5px; }
+.upg-window.open{ border-color:rgba(181,255,59,.4); background:rgba(181,255,59,.07); }
+.upg-window.closed{ border-color:rgba(255,92,92,.3); background:rgba(255,92,92,.06); }
+.upg-window .dot{ width:10px; height:10px; border-radius:50%; flex:0 0 auto; }
+.upg-window.open .dot{ background:var(--lime); box-shadow:0 0 10px var(--lime); }
+.upg-window.closed .dot{ background:#ff5c5c; box-shadow:0 0 10px #ff5c5c; }
+.upg-window b{ color:var(--txt); }
+
+/* карточки сводки */
+.upg-cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:18px 0 24px; }
+.upg-card{ padding:16px 18px; border-radius:14px; border:1px solid var(--line);
+  background:linear-gradient(180deg,var(--pan),var(--pan2)); }
+.upg-card .k{ font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--mut); }
+.upg-card .v{ font-size:28px; font-weight:800; margin-top:6px; color:var(--lime); }
+.upg-card .v small{ font-size:14px; color:var(--mut); font-weight:600; }
+
+/* таблица игроков */
+.upg-table{ width:100%; border-collapse:collapse; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.upg-table th,.upg-table td{ padding:11px 14px; text-align:left; font-size:13.5px; border-bottom:1px solid var(--line); }
+.upg-table th{ color:var(--mut); font-size:11px; text-transform:uppercase; letter-spacing:.05em; background:rgba(255,255,255,.02); }
+.upg-table tr:last-child td{ border-bottom:none; }
+.upg-table tr:hover td{ background:rgba(181,255,59,.03); }
+.upg-table .num{ text-align:right; font-variant-numeric:tabular-nums; }
+.upg-pts{ color:var(--lime); font-weight:800; }
+.upg-pos{ display:inline-block; padding:2px 8px; border-radius:7px; font-size:11px; font-weight:700;
+  background:rgba(255,255,255,.06); color:var(--mut); }
+.upg-link{ color:var(--lime); text-decoration:none; font-weight:700; }
+.upg-link:hover{ text-decoration:underline; }
+.upg-bad{ color:#ff8a8a; font-size:12px; }
+
+/* флеш-сообщения */
+.upg-flash{ padding:12px 16px; border-radius:11px; margin-bottom:18px; font-size:13.5px; }
+.upg-flash.ok{ background:rgba(181,255,59,.1); border:1px solid rgba(181,255,59,.4); color:#dfffb0; }
+.upg-flash.err{ background:rgba(255,92,92,.1); border:1px solid rgba(255,92,92,.4); color:#ffc0c0; }
+
+/* карточка игрока: скиллы */
+.upg-player-head{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+.upg-player-head .nm{ font-size:24px; font-weight:800; }
+.upg-player-head .meta{ color:var(--mut); font-size:13px; }
+.upg-back{ color:var(--mut); text-decoration:none; font-size:13px; }
+.upg-back:hover{ color:var(--lime); }
+
+.upg-sec{ margin:26px 0 10px; font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--mut); }
+.upg-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; }
+.upg-skill{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 13px;
+  border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.025); }
+.upg-skill .nm{ font-size:13.5px; font-weight:600; }
+.upg-skill .val{ font-weight:800; font-size:15px; }
+.upg-skill .val.locked{ color:var(--mut); }
+.upg-acts{ display:flex; gap:6px; }
+.upg-btn{ border:1px solid rgba(181,255,59,.32); background:rgba(181,255,59,.08); color:var(--lime);
+  font-weight:700; font-size:12px; padding:6px 9px; border-radius:9px; cursor:pointer; font-family:inherit;
+  white-space:nowrap; transition:background .15s,border-color .15s; }
+.upg-btn:hover{ background:rgba(181,255,59,.16); border-color:rgba(181,255,59,.55); }
+.upg-btn[disabled]{ opacity:.4; cursor:default; }
+.upg-btn .c{ margin-left:6px; padding-left:6px; border-left:1px solid rgba(181,255,59,.28);
+  color:#8b93a7; font-size:11px; font-weight:700; }
+.upg-btn.star .c{ border-left-color:rgba(255,196,77,.35); color:#b09a72; }
+.upg-btn.star{ border-color:rgba(255,196,77,.4); background:rgba(255,196,77,.1); color:#ffd089; }
+.upg-btn.star:hover{ background:rgba(255,196,77,.18); }
+.upg-note{ color:var(--mut); font-size:11.5px; }
+
+.upg-star-list{ display:flex; flex-wrap:wrap; gap:8px; }
+.upg-star-on{ display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:999px;
+  background:rgba(255,196,77,.12); border:1px solid rgba(255,196,77,.35); color:#ffd089; font-size:12.5px; font-weight:700; }
+
+.upg-empty{ color:var(--mut); font-size:13.5px; padding:18px; text-align:center;
+  border:1px dashed var(--line); border-radius:12px; }
+
+/* отменённые записи в истории прокачек */
+.upg-tr-rev td{ color:var(--mut); }
+.upg-tr-rev .chg{ text-decoration:line-through; opacity:.7; }
+
+/* кнопка сворачивания истории */
+.upg-hist-toggle{ margin-left:10px; text-transform:none; letter-spacing:0; vertical-align:1px; }
+
+/* личные очки — за что выданы */
+.upg-personal{ display:flex; flex-direction:column; gap:8px; }
+.upg-personal-row{ display:flex; align-items:center; gap:12px; padding:9px 13px;
+  border-radius:11px; border:1px solid rgba(255,196,77,.25); background:rgba(255,196,77,.06); font-size:13px; }
+.upg-personal-row .pts{ color:#ffd089; font-weight:800; min-width:38px; }
+.upg-personal-row .why{ flex:1; }
+.upg-personal-row.reg{ border-color:rgba(181,255,59,.22); background:rgba(181,255,59,.05); }
+.upg-personal-row.reg .pts{ color:var(--lime); }
+
+/* страница правил прокачек */
+.upg-toc{ display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 10px; }
+.upg-toc a{ display:inline-block; padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:700;
+  color:var(--mut); text-decoration:none; border:1px solid var(--line); background:rgba(255,255,255,.03);
+  transition:color .15s,border-color .15s; }
+.upg-toc a:hover{ color:var(--lime); border-color:rgba(181,255,59,.4); }
+.upg-rules-text{ font-size:13.5px; line-height:1.65; color:var(--txt); }
+.upg-rules-text p{ margin:10px 0; }
+.upg-rules-text ul,.upg-rules-text ol{ margin:10px 0; padding-left:22px; }
+.upg-rules-text li{ margin:7px 0; }
+.upg-rules-text b{ color:#fff; }
+.upg-rules-table{ margin:12px 0 16px; max-width:640px; }
+.upg-rules-table th,.upg-rules-table td{ padding:9px 13px; }
+.upg-rules-cols{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; align-items:start; margin:12px 0; }
+.upg-rules-cols .upg-rules-table{ margin:8px 0 0; max-width:none; }
+.upg-mini-h{ font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--mut); }
+.upg-note-block{ color:var(--mut); font-size:12.5px; }
+.upg-rules .upg-sec{ margin-top:34px; scroll-margin-top:80px; }
+
+.upg-inline-form{ display:inline; }
+.upg-distrib{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; padding:14px 16px; border-radius:13px;
+  border:1px solid var(--line); background:rgba(255,255,255,.03); margin:14px 0 24px; }
+.upg-distrib select,.upg-distrib input{ padding:8px 11px; border-radius:9px; border:1px solid var(--line);
+  background:rgba(255,255,255,.04); color:var(--txt); font-family:inherit; font-size:13.5px; }
+.upg-distrib .upg-btn{ padding:8px 14px; font-size:13px; }
