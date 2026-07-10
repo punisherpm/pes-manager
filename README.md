@@ -1,28 +1,21 @@
 # PM5Script — Online Football League Management Platform
 
-**Live: [pm5online.ru](https://pm5online.ru/)** — платформа управления киберфутбольной лигой (PES), в продакшне с активными пользователями.
+**Live: [pm5online.ru](https://pm5online.ru/)** — a management platform for a competitive online football (PES) league, in production with active users.
 
-Это публичный снимок кода без истории коммитов и учётных данных. Рабочая копия живёт в приватном репозитории; секреты (`includes/db.php`, API-ключи) здесь заменены плейсхолдерами.
+## Features
 
-## Что умеет
+- **Transfer market** — auctions with bid-based fund reservation, 10% transaction tax, per-window deal limits, buyouts, player drafts from Sofifa, loans, and swaps with cash adjustments
+- **Match center** — tournaments in 5 formats (leagues, cups with two-leg finals, super cups, group stages with knockout and play-in rounds), automatic schedule generation, round deadlines, technical results, trophies
+- **Game subsystems** — club/coach/league ratings, suspensions (cards, injuries), payroll bonuses, a player upgrade center, national teams with roster export to a PES option file
+- **Press** — articles with a WYSIWYG editor, media uploads, comments, HTML sanitization (HTMLPurifier)
+- **Admin panel** — management of users, clubs, budgets, transfer windows, seasons, and a disputed-match moderation queue
 
-- **Трансферный рынок** — аукционы с резервированием средств по ставкам, налог 10%, лимиты сделок за окно, выкупы, драфты из Sofifa, аренды, обмены с доплатой
-- **Матч-центр** — турниры 5 форматов (лиги, кубки с двухматчевыми финалами, суперкубки, группы+плей-офф со стыками), автогенерация календаря, дедлайны туров, технические результаты, трофеи
-- **Игровые подсистемы** — рейтинги клубов/тренеров/лиг, дисквалификации (карточки, травмы), премии, центр прокачек игроков, сборные с экспортом составов в option-файл PES
-- **Пресса** — статьи с WYSIWYG-редактором, медиа, комментарии, санитизация HTML (HTMLPurifier)
-- **Админка** — управление пользователями, клубами, бюджетами, трансферными окнами, сезонами, модерация спорных матчей
+## Stack and Constraints
 
-## Стек и ограничения
+- PHP (procedural, no framework), MySQL, vanilla JS
+- **The entire codebase is PHP 5.3.29 compatible** — a hard constraint of the production server (hence `mysql_*` alongside PDO and no short array syntax)
+- "Page = route + controller + view" architecture — a legacy style, maintained deliberately
 
-- PHP (процедурный, без фреймворка), MySQL, ванильный JS
-- **Весь код совместим с PHP 5.3.29** — ограничение боевого сервера (отсюда `mysql_*` рядом с PDO и отсутствие короткого синтаксиса массивов)
-- Архитектура «страница = route + controller + view» — легаси-стиль, поддерживаемый осознанно
+## Author
 
-## Документация
-
-- [`pm5.md`](pm5.md) — полная техническая документация: архитектура, схема БД, денежная система, трансферные правила, cron-задачи
-- [`docs/`](docs/) — матч-центр, сборные, чеклист релиза
-
-## Автор
-
-Никита Ткаченко — [github.com/punisherpm](https://github.com/punisherpm) · Telegram [@punisherpm](https://t.me/punisherpm)
+Nikita Tkachenko — [github.com/punisherpm](https://github.com/punisherpm) · Telegram [@punisherpm](https://t.me/punisherpm)
